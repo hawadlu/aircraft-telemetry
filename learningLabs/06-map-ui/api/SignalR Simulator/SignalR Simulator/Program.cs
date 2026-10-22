@@ -117,7 +117,7 @@ public sealed class MessagePublisher(
                     TimestampUtc = dateTimeOffset,
                     Lat = coordinates[0],
                     Lon = coordinates[1],
-                    AltitudeMetres = 1.0,
+                    AltitudeMetres = 35.7,
                     GroundSpeedKmh = 0,
                     HeadingDegrees = heading,
                     BatteryVolts = 1
@@ -146,7 +146,7 @@ public sealed class MessagePublisher(
             double distanceMetres = 2 * earthRadiusMetres
                 * Math.Asin(Math.Sqrt(Math.Clamp(haversine, 0, 1)));
 
-            return distanceMetres / elapsedSeconds * 3.6;
+            return Math.Round(distanceMetres / elapsedSeconds * 3.6, 2);
         }
 
         private double calculateHeadingDegrees(TelemetryDataPoint previous, double[] coordinates)

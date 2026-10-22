@@ -13,7 +13,7 @@ Copy a converted `.pmtiles` archive from your personal laptop into
 ```sh
 cd maps/map-server
 npm install
-npm start -- queenElizabethPark
+npm start -- kapiti-coast-2025.pmtiles
 ```
 
 In a second terminal, from the repository root:
