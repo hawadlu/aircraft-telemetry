@@ -42,37 +42,45 @@ def load_records(file):
 def confirm_personal_laptop():
     while True:
         try:
-            answer = input("Are you on a work laptop? [y/n]: ").strip().lower()
+            answer = input("Are you on a personal laptop? [y/n]: ").strip().lower()
         except EOFError:
             print("\nStopping.")
             return False
-        if answer in ("y", "yes"):
+        if answer in ("n", "no"):
             print("Stopping because this is a work laptop.")
             return False
-        if answer in ("n", "no"):
+        if answer in ("y", "yes"):
             return True
         print("Please answer y or n.")
 
 
 def start_socat(alias, socat):
     command = [
-        "sudo",
         socat,
         "-u",
         "-",
         f"PTY,raw,echo=0,link={alias}",
     ]
+
     process = subprocess.Popen(command, stdin=subprocess.PIPE)
+
     deadline = time.monotonic() + 10
+
     while time.monotonic() < deadline:
         if alias.exists():
             return process
+
         if process.poll() is not None:
-            raise RuntimeError(f"socat exited with status {process.returncode}")
+            raise RuntimeError(
+                f"socat exited with status {process.returncode}"
+            )
+
         time.sleep(0.1)
+
     process.terminate()
     process.wait()
-    raise RuntimeError(f"Timed out waiting for socat to create {alias}")
+
+    raise RuntimeError(f"Timed out waiting for {alias}")
 
 
 def stop_socat(process):
@@ -111,7 +119,7 @@ def main():
         parser.error("socat not found; install it with: brew install socat")
 
     records = load_records(args.file)
-    alias = Path(f"/dev/tty.aircraft-telemetry-{os.getpid()}")
+    alias = Path("/tmp/tty.aircraft-telemetry")
     process = None
     try:
         process = start_socat(alias, socat)
