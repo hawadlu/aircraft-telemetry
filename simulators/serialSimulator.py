@@ -45,8 +45,8 @@ def stop(signum, frame):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--file", type=Path,
-                        default=Path(__file__).resolve().parent / "testData" / "telemetry.ndjson",
-                        help="NDJSON source (default: testData/telemetry.ndjson beside this script)")
+                        default=Path(__file__).resolve().parent / "testData" / "testData.ndjson",
+                        help="NDJSON source (default: testData/testData.ndjson beside this script)")
     parser.add_argument("--interval", type=interval_ms, default=1000,
                         help="milliseconds between records (default: 1000)")
     parser.add_argument("--once", action="store_true", help="stop after one pass instead of looping")

@@ -783,7 +783,7 @@ Flying fields may have unreliable internet.
 ---
 
 # Stage 7: Receiver and Serial Bridge
-<i>Note: All labs in this stage have been combined</i>
+<i>Note: Some labs in this stage have been combined</i>
 ## Lab 07.1: File-to-API Bridge
 
 ### Goal
