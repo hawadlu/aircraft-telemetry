@@ -10,7 +10,7 @@ This tooling is separate from the .NET simulator project described in the learni
 |---|---|
 | [`generateFakeNDJsonFile.js`](generateFakeNDJsonFile.js) | Generate telemetry records and write them to an NDJSON file. Uses only Node.js built-in modules. (AI generated simulator application)|
 | [`serialSimulator.py`](serialSimulator.py) | Replay NDJSON at regular intervals through a virtual serial port on macOS/Linux. Uses only the Python 3 standard library. (AI generated simulator application)|
-| [`testData/telemetry.ndjson`](testData/telemetry.ndjson) | Checked-in sample containing 100 telemetry records. |
+| [`testData/testData.ndjson`](testData/testData.ndjson) | Checked-in sample containing 100 telemetry records. |
 | [`requirements.txt`](requirements.txt) | Lists `pyserial`; it is not needed by the virtual serial simulator or Node.js generator. |
 
 ## Virtual serial bench testing

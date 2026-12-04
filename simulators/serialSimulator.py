@@ -1,10 +1,11 @@
-"""Replay NDJSON through a virtual serial port using only the standard library."""
+"""Replay NDJSON through a socat virtual serial port."""
 
 import argparse
 import json
 import os
 from pathlib import Path
-import signal
+import shutil
+import subprocess
 import sys
 import time
 
@@ -38,8 +39,57 @@ def load_records(file):
     return records
 
 
-def stop(signum, frame):
-    raise KeyboardInterrupt
+def confirm_personal_laptop():
+    while True:
+        try:
+            answer = input("Are you on a work laptop? [y/n]: ").strip().lower()
+        except EOFError:
+            print("\nStopping.")
+            return False
+        if answer in ("y", "yes"):
+            print("Stopping because this is a work laptop.")
+            return False
+        if answer in ("n", "no"):
+            return True
+        print("Please answer y or n.")
+
+
+def start_socat(alias, socat):
+    command = [
+        "sudo",
+        socat,
+        "-u",
+        "-",
+        f"PTY,raw,echo=0,link={alias}",
+    ]
+    process = subprocess.Popen(command, stdin=subprocess.PIPE)
+    deadline = time.monotonic() + 10
+    while time.monotonic() < deadline:
+        if alias.exists():
+            return process
+        if process.poll() is not None:
+            raise RuntimeError(f"socat exited with status {process.returncode}")
+        time.sleep(0.1)
+    process.terminate()
+    process.wait()
+    raise RuntimeError(f"Timed out waiting for socat to create {alias}")
+
+
+def stop_socat(process):
+    if process.stdin:
+        try:
+            process.stdin.close()
+        except BrokenPipeError:
+            pass
+    try:
+        process.wait(timeout=5)
+    except subprocess.TimeoutExpired:
+        process.terminate()
+        try:
+            process.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            process.kill()
+            process.wait()
 
 
 def main():
@@ -51,36 +101,35 @@ def main():
                         help="milliseconds between records (default: 1000)")
     parser.add_argument("--once", action="store_true", help="stop after one pass instead of looping")
     args = parser.parse_args()
-    if os.name != "posix":
-        parser.error("Virtual serial ports require macOS or Linux; Windows is not supported.")
 
-    import pty
-    import tty
+    if not confirm_personal_laptop():
+        return
+    if sys.platform != "darwin":
+        parser.error("This serial-port simulator requires macOS.")
+    socat = shutil.which("socat")
+    if not socat:
+        parser.error("socat not found; install it with: brew install socat")
 
     records = load_records(args.file)
-    interval = args.interval / 1000
-    signal.signal(signal.SIGTERM, stop)
-    master, slave = pty.openpty()
+    alias = Path(f"/dev/tty.aircraft-telemetry-{os.getpid()}")
+    process = None
     try:
-        tty.setraw(slave)
-        print(f"Receiver port: {os.ttyname(slave)}", flush=True)
-        mode = "once" if args.once else "looping"
-        print(f"Replaying {len(records)} records every {args.interval} ms ({mode}).", flush=True)
-        print("Connect your C# reader to this port. Press Ctrl+C to stop.", flush=True)
+        process = start_socat(alias, socat)
+        print(f"Receiver port: {alias}", flush=True)
+        print(f"Replaying {len(records)} records every {args.interval} ms "
+              f"({'once' if args.once else 'looping'}).", flush=True)
+        print("Press Ctrl+C to stop.", flush=True)
         while True:
             for record in records:
-                time.sleep(interval)
-                data = record
-                while data:
-                    written = os.write(master, data)
-                    data = data[written:]
+                time.sleep(args.interval / 1000)
+                process.stdin.write(record)
+                process.stdin.flush()
             if args.once:
-                # Allow the reader to consume the final record before closing.
-                time.sleep(interval)
+                time.sleep(args.interval / 1000)
                 break
     finally:
-        os.close(slave)
-        os.close(master)
+        if process is not None:
+            stop_socat(process)
 
 
 if __name__ == "__main__":
@@ -88,6 +137,6 @@ if __name__ == "__main__":
         main()
     except KeyboardInterrupt:
         pass
-    except (OSError, ValueError) as error:
+    except (OSError, ValueError, RuntimeError) as error:
         print(f"Error: {error}", file=sys.stderr)
         sys.exit(1)
