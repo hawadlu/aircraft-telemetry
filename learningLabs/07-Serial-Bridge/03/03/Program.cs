@@ -5,10 +5,19 @@ class Program
 {
     static void Main()
     {
-        // Retrieve an array of active serial port names (e.g., "COM3" or "/dev/ttyUSB0")
-        string[] ports = SerialPort.GetPortNames();
+        var ports = SerialPort.GetPortNames()
+            .Concat(Directory.GetFiles("/dev", "*"))
+            .Concat(Directory.GetFiles("/tmp", "tty.*"))
+            .Distinct()
+            .Where(p =>
+                p.Contains("tty") ||
+                p.Contains("cu.")
+            )
+            .OrderBy(p => p)
+            .ToArray();
 
         Console.WriteLine("Available Serial Ports:");
+
         foreach (string port in ports)
         {
             Console.WriteLine(port);
