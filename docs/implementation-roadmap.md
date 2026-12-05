@@ -160,7 +160,7 @@ So the first slices are mostly the **UI catching up to endpoints that already ex
 
 | Stage | You build | Learn first |
 |---|---|---|
-| **6 · USB path** | A real Pico drives the pipeline over USB | ☐ 07.1 File→API bridge* · ☐ 07.2 Line framing* · ☐ 08.1 MicroPython blink · ☐ 08.2 Fake telemetry over USB · ☐ 07.3 Serial discovery · ☐ 07.4 USB serial reader · ☐ 07.5 Serial reconnect |
+| **6 · USB path** | A real Pico drives the pipeline over USB | ☐ 07.1 File→API bridge* · ☐ 07.2 Line framing* · ☐ 08.1 MicroPython blink · ☐ 08.2 Fake telemetry over USB · ☐ 07.3 Serial discovery · ☐ 07.4 USB serial reader · ☑ 07.5 Serial reconnect |
 | **7 · Firmware discipline** | Debuggable, well-structured firmware | ☐ 08.3 Status LED · ☐ 08.4 Debug probe · ☐ 08.5 C/C++ SDK · ☐ 08.6 Module boundaries |
 | **8 · Radio link** | Telemetry over the air, range-tested | ☐ 09.1 Wired Pico-to-Pico · ☐ 09.2 LoRa hello · ☐ 09.3 LoRa NDJSON · ☐ 09.4 Packet loss · ☐ 09.5 Ground range |
 | **9 · Real sensors** | Real GPS + battery telemetry *(baro & IMU already owned)* | ☐ 10.1 GPS UART · ☐ 10.2 GPS→schema · ☐ 10.3 Battery divider · ☐ 10.4 4S sensing · ☐ 10.5 Barometer · ☐ 10.6 IMU · ☐ 10.7 Filtering |

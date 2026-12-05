@@ -80,7 +80,7 @@ It should stay deliberately dumb. It should not store authoritative history, ren
 
 Owns system state.
 
-It should validate telemetry, add `receivedAtUtc`, store the latest aircraft state, append raw messages to a log, keep a short history, expose REST endpoints, push live updates, and detect stale/disconnected telemetry.
+It should validate incoming `TelemetryDataPoint` records, add API-owned `receivedTimeUtc` to create `SystemTelemetryDataPoint` records, store the latest aircraft state, append raw messages to a log, keep a short history, expose REST endpoints, push live updates, and detect stale/disconnected telemetry. See the [telemetry schema](telemetry-schema.md) for both payloads.
 
 ### Telemetry GUI
 
