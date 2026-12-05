@@ -1,5 +1,4 @@
-using _05;
-using DealingWithJsonErrors;
+using DotnetTelemetrySchema;
 using Microsoft.AspNetCore.SignalR;
 using System.Text.Json;
 using System.Diagnostics;
@@ -49,8 +48,6 @@ public sealed class MessagePublisher(
                 {
                     Seq = ++sequence,
                     TimestampUtc = DateTimeOffset.UtcNow,
-                    GroundSpeedKmh = previous is null ? 0 : calculateGroundSpeedKmh(
-                        previous, coordinates, (elapsed - previousElapsed).TotalSeconds),
                     HeadingDegrees = previous is null ? sample.HeadingDegrees
                         : calculateHeadingDegrees(previous, coordinates)
                 };
@@ -118,7 +115,6 @@ public sealed class MessagePublisher(
                     Lat = coordinates[0],
                     Lon = coordinates[1],
                     AltitudeMetres = 35.7,
-                    GroundSpeedKmh = 0,
                     HeadingDegrees = heading,
                     BatteryVolts = 1
                 };
@@ -127,27 +123,7 @@ public sealed class MessagePublisher(
             }
             return points;
         }
-
-        // Great-circle surface distance divided by monotonic elapsed time.
-        // Altitude is intentionally excluded: this is ground speed.
-        private static double calculateGroundSpeedKmh(
-            TelemetryDataPoint previous, double[] coordinates, double elapsedSeconds)
-        {
-            if (elapsedSeconds <= 0) return 0;
-
-            const double earthRadiusMetres = 6378137;
-            double previousLat = previous.Lat * Math.PI / 180;
-            double latestLat = coordinates[0] * Math.PI / 180;
-            double deltaLat = latestLat - previousLat;
-            double deltaLon = (coordinates[1] - previous.Lon) * Math.PI / 180;
-            double haversine = Math.Pow(Math.Sin(deltaLat / 2), 2)
-                + Math.Cos(previousLat) * Math.Cos(latestLat)
-                * Math.Pow(Math.Sin(deltaLon / 2), 2);
-            double distanceMetres = 2 * earthRadiusMetres
-                * Math.Asin(Math.Sqrt(Math.Clamp(haversine, 0, 1)));
-
-            return Math.Round(distanceMetres / elapsedSeconds * 3.6, 2);
-        }
+    
 
         private double calculateHeadingDegrees(TelemetryDataPoint previous, double[] coordinates)
         {

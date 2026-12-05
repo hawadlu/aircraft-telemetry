@@ -1,4 +1,7 @@
-namespace _05;
+
+namespace _04_NDJSON;
+
+using DotnetTelemetrySchema;
 
 public class ParsedData
 {

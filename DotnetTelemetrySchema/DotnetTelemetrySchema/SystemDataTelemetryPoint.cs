@@ -1,13 +1,14 @@
-using System.Diagnostics.CodeAnalysis;
-using DealingWithJsonErrors;
+namespace DotnetTelemetrySchema;
 
-namespace _05;
+using System.Diagnostics.CodeAnalysis;
 using System.Text.Json.Serialization;
 
 
 // use inheritance
 public record SystemTelemetryDataPoint : TelemetryDataPoint {
 	public required DateTimeOffset ReceivedTimeUtc { get; init; }
+	
+	public required Double GroundSpeedKmh { get; init; }
 
 	// Use this attribute to override the parameterized constructor
 	[JsonConstructor]
@@ -24,7 +25,6 @@ public record SystemTelemetryDataPoint : TelemetryDataPoint {
 		this.Lat = telemetry.Lat;
 		this.Lon = telemetry.Lon;
 		this.AltitudeMetres = telemetry.AltitudeMetres;
-		this.GroundSpeedKmh = telemetry.GroundSpeedKmh;
 		this.HeadingDegrees = telemetry.HeadingDegrees;
 		this.BatteryVolts = telemetry.BatteryVolts;
 

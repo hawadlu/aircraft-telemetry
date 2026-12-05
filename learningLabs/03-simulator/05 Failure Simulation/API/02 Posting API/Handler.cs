@@ -1,8 +1,4 @@
-using _05;
-using DealingWithJsonErrors;
-using System;
-using System.Threading;
-using System.Threading.Tasks;
+using DotnetTelemetrySchema;
 
 namespace _02_Posting_Api;
 

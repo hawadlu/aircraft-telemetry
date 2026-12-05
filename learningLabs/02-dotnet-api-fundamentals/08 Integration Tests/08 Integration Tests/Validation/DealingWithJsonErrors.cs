@@ -1,6 +1,6 @@
-using DealingWithJsonErrors;
+using DotnetTelemetrySchema;
 
-namespace _03_API_Validation;
+namespace _08_Integration_Tests.Validation;
 
 public sealed class TelemetryValidationFilter : IEndpointFilter
 {

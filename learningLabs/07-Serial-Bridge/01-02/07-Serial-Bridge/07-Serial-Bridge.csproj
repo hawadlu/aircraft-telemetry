@@ -14,4 +14,8 @@
         </None>
     </ItemGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\..\..\..\DotnetTelemetrySchema\DotnetTelemetrySchema\DotnetTelemetrySchema.csproj" />
+    </ItemGroup>
+
 </Project>

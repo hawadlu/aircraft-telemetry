@@ -1,8 +1,7 @@
 using System.Text.Json;
 using _02_Posting_Api;
 using _02_Posting_Api.Validation;
-using _05;
-using DealingWithJsonErrors;
+using DotnetTelemetrySchema;
 using Microsoft.AspNetCore.Mvc;
 
 public class Program

@@ -1,5 +1,4 @@
-using _05;
-using DealingWithJsonErrors;
+using DotnetTelemetrySchema;
 using Microsoft.AspNetCore.SignalR;
 using System.Text.Json;
 
@@ -90,7 +89,6 @@ public sealed class MessagePublisher(
                     Lat = coordinates[0],
                     Lon = coordinates[1],
                     AltitudeMetres = 1.0,
-                    GroundSpeedKmh = 1.0,
                     HeadingDegrees = 180,
                     BatteryVolts = 1
                 };

@@ -1,8 +1,8 @@
 using System.Net;
-using System.Net.Http;
 using System.Text;
 
-// Mock handler
+namespace _07_Serial_Bridge;
+
 public class MockHttpMessageHandler : HttpMessageHandler
 {
     protected override async Task<HttpResponseMessage> SendAsync(

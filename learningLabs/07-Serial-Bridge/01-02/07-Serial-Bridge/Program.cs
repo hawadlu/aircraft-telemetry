@@ -1,7 +1,8 @@
 using System.Net.Http;
 using System.Text;
 using System.Text.Json;
-using DealingWithJsonErrors;
+using _07_Serial_Bridge;
+using DotnetTelemetrySchema;
 
 // Fake API endpoint
 using var client = new HttpClient(new MockHttpMessageHandler());

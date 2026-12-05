@@ -1,5 +1,5 @@
 using _03_API_Validation;
-using DealingWithJsonErrors;
+using DotnetTelemetrySchema;
 
 namespace _02_Posting_Api.Validation;
 

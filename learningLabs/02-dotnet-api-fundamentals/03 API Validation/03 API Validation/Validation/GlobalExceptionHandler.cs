@@ -1,4 +1,4 @@
-namespace _03_API_Validation;
+namespace _03_API_Validation.Validation;
 
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;

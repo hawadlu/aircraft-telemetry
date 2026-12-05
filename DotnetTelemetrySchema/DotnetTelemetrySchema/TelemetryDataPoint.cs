@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace DealingWithJsonErrors;
+namespace DotnetTelemetrySchema;
 
 public record TelemetryDataPoint
 {
@@ -25,9 +25,6 @@ public record TelemetryDataPoint
 
 	[Range(0, int.MaxValue)]
 	public required double AltitudeMetres { get; init; }
-
-	[Range(-10, int.MaxValue)]
-	public required double GroundSpeedKmh { get; init; }
 
 	[Range(0.01, 360)]
 	public required double HeadingDegrees { get; init; }

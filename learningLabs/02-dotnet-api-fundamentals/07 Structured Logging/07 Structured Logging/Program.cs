@@ -1,6 +1,5 @@
 using System.Text.Json;
-using DealingWithJsonErrors;
-using _05;
+using DotnetTelemetrySchema;
 using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);

@@ -1,7 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using _05;
-using DealingWithJsonErrors;
+using DotnetTelemetrySchema;
 
 namespace DealingWithErrors {
 	class Program {

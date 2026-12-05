@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("DotnetTelemetrySchema")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8b74d774119b1a3bafcb5a87968c724158f2c9c1")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7453fb22a50b7d260f914b100eacb8d4ade2a416")]
 [assembly: System.Reflection.AssemblyProductAttribute("DotnetTelemetrySchema")]
 [assembly: System.Reflection.AssemblyTitleAttribute("DotnetTelemetrySchema")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -1,8 +1,6 @@
 using System.Net.Http.Json;
-using System.Text.Json;
-using _05;
 using Microsoft.AspNetCore.Mvc.Testing;
-using Microsoft.VisualStudio.TestPlatform.CommunicationUtilities;
+using DotnetTelemetrySchema;
 
 namespace Unit_Tests;
 

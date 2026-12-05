@@ -1,5 +1,5 @@
 using _03_API_Validation;
-using DealingWithJsonErrors;
+using DotnetTelemetrySchema;
 
 namespace _02_Posting_Api.Validation;
 
@@ -42,11 +42,6 @@ public sealed class TelemetryValidator
         if (telemetry.AltitudeMetres < 0 || telemetry.AltitudeMetres > 20000)
         {
             errors["altitudeMetres"] = ["AltitudeMetres must be between 0 and 20000."];
-        }
-
-        if (telemetry.GroundSpeedKmh < -10 || telemetry.GroundSpeedKmh > 2000)
-        {
-            errors["groundSpeedKmh"] = ["GroundSpeedKmh must be between -10 and 2000."];
         }
 
         if (telemetry.HeadingDegrees < 0 || telemetry.HeadingDegrees >= 360)

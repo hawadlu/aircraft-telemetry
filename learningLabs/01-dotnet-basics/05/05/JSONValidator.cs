@@ -1,5 +1,5 @@
 using _05;
-using DealingWithJsonErrors;
+using DotnetTelemetrySchema;
 using NJsonSchema;
 
 public sealed class JsonValidator

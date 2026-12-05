@@ -1,5 +1,4 @@
-using _05;
-using DealingWithJsonErrors;
+using DotnetTelemetrySchema;
 
 // No validation in this lab because we just want to test saving state
 

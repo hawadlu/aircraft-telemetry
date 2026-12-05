@@ -1,6 +1,6 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using DealingWithErrors;
-using DealingWithJsonErrors;
+using DotnetTelemetrySchema;
 
 namespace _05.Tests;
 
@@ -21,7 +21,7 @@ public class DealingWithErrorsTest
 	[TestMethod]
 	public void ParseTelemetryDataPoint_WithValidJson_ReturnsTelemetryPoint()
 	{
-		string json = "{\"Type\":\"telemetry\",\"Version\":1,\"Seq\":1,\"TimestampUtc\":\"2026-06-10T04:00:01Z\",\"Lat\":-41.2861,\"Lon\":174.7762,\"AltitudeMetres\":120.5,\"GroundSpeedKmh\":38.2,\"HeadingDegrees\":94,\"BatteryVolts\":11.7}";
+		string json = "{\"Type\":\"telemetry\",\"Version\":1,\"Seq\":1,\"TimestampUtc\":\"2026-06-10T04:00:01Z\",\"Lat\":-41.2861,\"Lon\":174.7762,\"AltitudeMetres\":120.5,\"HeadingDegrees\":94,\"BatteryVolts\":11.7}";
 
 		ParsedData result = Program.ParseTelemetryDataPoint(json, validator);
 

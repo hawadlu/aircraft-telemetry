@@ -1,4 +1,127 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
-  <component name="PropertiesComponent">{}</component>
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="CMakeProjectFlavorService">
+    <option name="flavorId" value="CMakePlainProjectFlavor" />
+  </component>
+  <component name="CMakeSettings">
+    <configurations />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="019b35ac-e4ba-4d3b-8365-d371508f0888" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.DotnetTelemetrySchema/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.DotnetTelemetrySchema/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/DotnetTelemetrySchema/SystemDataTelemetryPoint.cs" beforeDir="false" afterPath="$PROJECT_DIR$/DotnetTelemetrySchema/SystemDataTelemetryPoint.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/DotnetTelemetrySchema/TelemetryDataPoint.cs" beforeDir="false" afterPath="$PROJECT_DIR$/DotnetTelemetrySchema/TelemetryDataPoint.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/DotnetTelemetrySchema/bin/Debug/net10.0/DotnetTelemetrySchema.dll" beforeDir="false" afterPath="$PROJECT_DIR$/DotnetTelemetrySchema/bin/Debug/net10.0/DotnetTelemetrySchema.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/DotnetTelemetrySchema/bin/Debug/net10.0/DotnetTelemetrySchema.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/DotnetTelemetrySchema/bin/Debug/net10.0/DotnetTelemetrySchema.pdb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/DotnetTelemetrySchema/obj/Debug/net10.0/DotnetTelemetrySchema.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/DotnetTelemetrySchema/obj/Debug/net10.0/DotnetTelemetrySchema.AssemblyInfo.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/DotnetTelemetrySchema/obj/Debug/net10.0/DotnetTelemetrySchema.AssemblyInfoInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/DotnetTelemetrySchema/obj/Debug/net10.0/DotnetTelemetrySchema.AssemblyInfoInputs.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/DotnetTelemetrySchema/obj/Debug/net10.0/DotnetTelemetrySchema.dll" beforeDir="false" afterPath="$PROJECT_DIR$/DotnetTelemetrySchema/obj/Debug/net10.0/DotnetTelemetrySchema.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/DotnetTelemetrySchema/obj/Debug/net10.0/DotnetTelemetrySchema.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/DotnetTelemetrySchema/obj/Debug/net10.0/DotnetTelemetrySchema.pdb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/DotnetTelemetrySchema/obj/Debug/net10.0/DotnetTelemetrySchema.sourcelink.json" beforeDir="false" afterPath="$PROJECT_DIR$/DotnetTelemetrySchema/obj/Debug/net10.0/DotnetTelemetrySchema.sourcelink.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/DotnetTelemetrySchema/obj/Debug/net10.0/ref/DotnetTelemetrySchema.dll" beforeDir="false" afterPath="$PROJECT_DIR$/DotnetTelemetrySchema/obj/Debug/net10.0/ref/DotnetTelemetrySchema.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/DotnetTelemetrySchema/obj/Debug/net10.0/refint/DotnetTelemetrySchema.dll" beforeDir="false" afterPath="$PROJECT_DIR$/DotnetTelemetrySchema/obj/Debug/net10.0/refint/DotnetTelemetrySchema.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../README.md" beforeDir="false" afterPath="$PROJECT_DIR$/../README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../learningLabs/01-dotnet-basics/05/05.Tests/ProgramTest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../learningLabs/01-dotnet-basics/05/05.Tests/ProgramTest.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../learningLabs/01-dotnet-basics/05/05/05.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/../learningLabs/01-dotnet-basics/05/05/05.csproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../learningLabs/01-dotnet-basics/05/05/JSONValidator.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../learningLabs/01-dotnet-basics/05/05/JSONValidator.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../learningLabs/01-dotnet-basics/05/05/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../learningLabs/01-dotnet-basics/05/05/Program.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../learningLabs/01-dotnet-basics/05/05/SystemDataTelemetryPoint.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../learningLabs/01-dotnet-basics/05/05/TelemetryDataPoint.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../learningLabs/02-dotnet-api-fundamentals/02 Basic Post/01 Basic API/01 Basic API.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/../learningLabs/02-dotnet-api-fundamentals/02 Basic Post/01 Basic API/01 Basic API.csproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../learningLabs/02-dotnet-api-fundamentals/02 Basic Post/01 Basic API/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../learningLabs/02-dotnet-api-fundamentals/02 Basic Post/01 Basic API/Program.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../learningLabs/02-dotnet-api-fundamentals/02 Basic Post/01 Basic API/SystemDataTelemetryPoint.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../learningLabs/02-dotnet-api-fundamentals/02 Basic Post/01 Basic API/TelemetryDataPoint.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../learningLabs/02-dotnet-api-fundamentals/03 API Validation/03 API Validation/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../learningLabs/02-dotnet-api-fundamentals/03 API Validation/03 API Validation/Program.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../learningLabs/02-dotnet-api-fundamentals/03 API Validation/03 API Validation/Validation/DealingWithJsonErrors.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../learningLabs/02-dotnet-api-fundamentals/03 API Validation/03 API Validation/Validation/DealingWithJsonErrors.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../learningLabs/02-dotnet-api-fundamentals/03 API Validation/03 API Validation/Validation/GlobalExceptionHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../learningLabs/02-dotnet-api-fundamentals/03 API Validation/03 API Validation/Validation/GlobalExceptionHandler.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../learningLabs/02-dotnet-api-fundamentals/03 API Validation/03 API Validation/Validation/TelemetryValidator.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../learningLabs/02-dotnet-api-fundamentals/03 API Validation/03 API Validation/Validation/TelemetryValidator.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../learningLabs/02-dotnet-api-fundamentals/05 Short Buffer/04 Short Buffer/04 Short Buffer.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/../learningLabs/02-dotnet-api-fundamentals/05 Short Buffer/04 Short Buffer/04 Short Buffer.csproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../learningLabs/02-dotnet-api-fundamentals/05 Short Buffer/04 Short Buffer/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../learningLabs/02-dotnet-api-fundamentals/05 Short Buffer/04 Short Buffer/Program.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../learningLabs/02-dotnet-api-fundamentals/05 Short Buffer/04 Short Buffer/SystemDataTelemetryPoint.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../learningLabs/02-dotnet-api-fundamentals/05 Short Buffer/04 Short Buffer/TelemetryDataPoint.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../learningLabs/05-SignalR/api/SignalR Simulator/SignalR Simulator/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../learningLabs/05-SignalR/api/SignalR Simulator/SignalR Simulator/Program.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../learningLabs/05-SignalR/api/SignalR Simulator/SignalR Simulator/SignalR Simulator.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/../learningLabs/05-SignalR/api/SignalR Simulator/SignalR Simulator/SignalR Simulator.csproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../learningLabs/05-SignalR/api/SignalR Simulator/SignalR Simulator/SystemDataTelemetryPoint.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../learningLabs/05-SignalR/api/SignalR Simulator/SignalR Simulator/TelemetryDataPoint.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../learningLabs/07-Serial-Bridge/01-02/07-Serial-Bridge/07-Serial-Bridge.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/../learningLabs/07-Serial-Bridge/01-02/07-Serial-Bridge/07-Serial-Bridge.csproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../learningLabs/07-Serial-Bridge/01-02/07-Serial-Bridge/MockHttpMessageHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../learningLabs/07-Serial-Bridge/01-02/07-Serial-Bridge/MockHttpMessageHandler.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../learningLabs/07-Serial-Bridge/01-02/07-Serial-Bridge/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../learningLabs/07-Serial-Bridge/01-02/07-Serial-Bridge/Program.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../learningLabs/07-Serial-Bridge/01-02/07-Serial-Bridge/TelemetryDataPoint.cs" beforeDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
+  </component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/DotnetTelemetrySchema/SystemDataTelemetryPoint.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/DotnetTelemetrySchema/TelemetryDataPoint.cs" root0="FORCE_HIGHLIGHTING" />
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 8,
+  "fromUser": false
+}]]></component>
+  <component name="ProjectId" id="3N2LXk0eu5sBYb1iCcPZS30Gmx6" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.cidr.known.project.marker": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.readMode.enableVisualFormatting": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "cidr.known.project.marker": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm"
+  }
+}]]></component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="019b35ac-e4ba-4d3b-8365-d371508f0888" name="Changes" comment="" />
+      <created>1796440256315</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1796440256315</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="UnityProjectConfiguration" hasMinimizedUI="false" />
+  <component name="VcsManagerConfiguration">
+    <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <breakpoint enabled="true" type="DotNet_Exception_Breakpoints">
+          <properties exception="System.OperationCanceledException" breakIfHandledByOtherCode="false" displayValue="System.OperationCanceledException" />
+          <option name="timeStamp" value="1" />
+        </breakpoint>
+        <breakpoint enabled="true" type="DotNet_Exception_Breakpoints">
+          <properties exception="System.Threading.Tasks.TaskCanceledException" breakIfHandledByOtherCode="false" displayValue="System.Threading.Tasks.TaskCanceledException" />
+          <option name="timeStamp" value="2" />
+        </breakpoint>
+        <breakpoint enabled="true" type="DotNet_Exception_Breakpoints">
+          <properties exception="System.Threading.ThreadAbortException" breakIfHandledByOtherCode="false" displayValue="System.Threading.ThreadAbortException" />
+          <option name="timeStamp" value="3" />
+        </breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
 </project>

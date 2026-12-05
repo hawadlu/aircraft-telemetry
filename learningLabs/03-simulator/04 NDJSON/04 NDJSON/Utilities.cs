@@ -1,4 +1,5 @@
-namespace _05;
+namespace _04_NDJSON;
+
 public static class Utilities {
 	public enum JSONCode {
 		// Error

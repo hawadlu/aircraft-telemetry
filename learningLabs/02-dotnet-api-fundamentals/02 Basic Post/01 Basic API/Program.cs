@@ -1,7 +1,5 @@
-using System.Net;
 using _01_Basic_API.Components;
-using _05;
-using DealingWithJsonErrors;
+using DotnetTelemetrySchema;
 
 var builder = WebApplication.CreateBuilder(args);
 

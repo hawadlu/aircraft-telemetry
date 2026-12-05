@@ -1,8 +1,6 @@
-using System;
-using System.IO;
 using System.Text.Json;
-using _05;
-using DealingWithJsonErrors;
+using _04_NDJSON;
+using DotnetTelemetrySchema;
 
 public class Program
 {

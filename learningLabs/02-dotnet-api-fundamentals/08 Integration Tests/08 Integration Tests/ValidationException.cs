@@ -1,4 +1,5 @@
-namespace _03_API_Validation;
+
+namespace _08_Integration_Tests;
 
 public sealed class ValidationException : Exception
 {
@@ -7,6 +8,6 @@ public sealed class ValidationException : Exception
     public ValidationException(IReadOnlyDictionary<string, string[]> errors)
         : base("Validation failed.")
     {
-        Errors = errors;
+        this.Errors = errors;
     }
 }

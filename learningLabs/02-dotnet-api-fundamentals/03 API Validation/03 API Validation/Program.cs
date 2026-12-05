@@ -1,6 +1,6 @@
 using _03_API_Validation;
-using _05;
-using DealingWithJsonErrors;
+using _03_API_Validation.Validation;
+using DotnetTelemetrySchema;
 
 var builder = WebApplication.CreateBuilder(args);
 

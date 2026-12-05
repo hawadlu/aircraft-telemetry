@@ -23,6 +23,16 @@ Every component except the **telemetry contract** is replaceable — the schema 
 | [`simulators/`](simulators/) | Vibecoded test tooling (serial fakes, GPX→NDJSON generator) |
 | `api/` · `simulator/` · `receiver/` · `react-gui/` | The four sub-projects (each has a local README + TDD plan) |
 
+## Link a lab to the C# schema
+
+From the repository root, pass the directory containing the lab's `.csproj`:
+
+```bash
+./dotnetSchemaLinker "learningLabs/02-dotnet-api-fundamentals/03 API Validation/03 API Validation"
+```
+
+The script adds the schema project reference and builds the lab. Add `using DealingWithJsonErrors;` for `TelemetryDataPoint` and `using _05;` for `SystemTelemetryDataPoint` in the files that use them. Remove any local duplicate definitions before building. The supplied directory must contain exactly one `.csproj`.
+
 ## Start here
 
 1. [`docs/project-overview.md`](docs/project-overview.md) — purpose, goals, success measures

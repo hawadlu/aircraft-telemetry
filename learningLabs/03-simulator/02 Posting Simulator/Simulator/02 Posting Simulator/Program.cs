@@ -1,6 +1,4 @@
-using _05;
-using DealingWithJsonErrors;
-using System.Text.Json;
+using DotnetTelemetrySchema;
 
 public class Program
 {
@@ -33,7 +31,6 @@ public class Program
                     Lat = coordinates[0],
                     Lon = coordinates[1],
                     AltitudeMetres = 1.0,
-                    GroundSpeedKmh = 1.0,
                     HeadingDegrees = headingDegrees,
                     BatteryVolts = 1
                 };

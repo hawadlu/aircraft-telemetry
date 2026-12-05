@@ -1,4 +1,4 @@
-using DealingWithJsonErrors;
+using DotnetTelemetrySchema;
 
 namespace _03_API_Validation;
 
