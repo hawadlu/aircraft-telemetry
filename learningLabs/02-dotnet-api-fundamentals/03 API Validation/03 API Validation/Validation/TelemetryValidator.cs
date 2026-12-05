@@ -43,11 +43,6 @@ public sealed class TelemetryValidator
             errors["altitudeMetres"] = ["AltitudeMetres must be between 0 and 20000."];
         }
 
-        if (telemetry.GroundSpeedKmh < -10 || telemetry.GroundSpeedKmh > 2000)
-        {
-            errors["groundSpeedKmh"] = ["GroundSpeedKmh must be between -10 and 2000."];
-        }
-
         if (telemetry.HeadingDegrees < 0 || telemetry.HeadingDegrees >= 360)
         {
             errors["headingDegrees"] = ["HeadingDegrees must be greater than or equal to 0 and less than 360."];
