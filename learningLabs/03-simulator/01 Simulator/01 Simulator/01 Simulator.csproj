@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <ItemGroup>
-      <ProjectReference Include="..\..\..\..\DotnetTelemetrySchema\DotnetTelemetrySchema\DotnetTelemetrySchema.csproj" />
+      <ProjectReference Include="..\..\..\..\shared\DotnetTelemetrySchema\DotnetTelemetrySchema\DotnetTelemetrySchema.csproj" />
     </ItemGroup>
 
     <PropertyGroup>

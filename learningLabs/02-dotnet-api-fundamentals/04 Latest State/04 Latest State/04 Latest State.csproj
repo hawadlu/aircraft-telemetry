@@ -12,7 +12,7 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\..\..\..\DotnetTelemetrySchema\DotnetTelemetrySchema\DotnetTelemetrySchema.csproj" />
+      <ProjectReference Include="..\..\..\..\shared\DotnetTelemetrySchema\DotnetTelemetrySchema\DotnetTelemetrySchema.csproj" />
     </ItemGroup>
 
 </Project>
