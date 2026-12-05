@@ -1,12 +1,12 @@
-/.idea/
+**/.idea/
+**/bin/
+**/obj/
+.DS_Store
 /react-gui/node_modules/
-/learningLabs/**/bin/
-/learningLabs/**/obj/
-/learningLabs/**/.idea/
 /map-server/mapServer.txt
 /learningLabs/**/logs/
 /**/node_modules/
 package-lock.json
-/maps/map-data/
+/shared/maps/map-data/
 /simulators/testData/**
 **/testData.ndjson
