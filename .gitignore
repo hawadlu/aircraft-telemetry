@@ -1,4 +1,5 @@
 **/.idea/
+*.sln.DotSettings.user
 **/bin/
 **/obj/
 .DS_Store

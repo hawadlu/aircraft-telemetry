@@ -20,8 +20,11 @@ Every component except the **telemetry contract** is replaceable — the schema 
 | [`docs/telemetry-schema.md`](docs/telemetry-schema.md) | **The data contract** (NDJSON v1) |
 | [`learningLabs/`](learningLabs/) | Learning-lab definitions |
 | [`components/`](components/) | Hardware shopping list + buy order |
+| [`shared/DotnetTelemetrySchema/`](shared/DotnetTelemetrySchema/) | Shared C# telemetry types |
+| [`shared/maps/`](shared/maps/) | Map data and local map server |
 | [`simulators/`](simulators/) | Vibecoded test tooling (serial fakes, GPX→NDJSON generator) |
-| `src/api` · `simulator/` · `src/receiver` · `react-gui/` | The four sub-projects (each has a local README + TDD plan) |
+| [`src/api/`](src/api/) · [`src/receiver/`](src/receiver/) | API and receiver plans |
+| [`react-gui/`](react-gui/) | React GUI project and plan |
 
 ## Start here
 
