@@ -1,14 +1,14 @@
 # Telemetry Receiver — TDD Plan
 
 > **Scope of this document.** A *test-driven development plan*, not implementation. Production
-> code is yours to write — per the [project overview](../docs/project-overview.md) and
-> [AI-use rule](../docs/security-and-working-rules.md), implementation must be written and
-> understood personally. The [roadmap](../docs/implementation-roadmap.md) allows generating
+> code is yours to write — per the [project overview](../../docs/project-overview.md) and
+> [AI-use rule](../../docs/security-and-working-rules.md), implementation must be written and
+> understood personally. The [roadmap](../../docs/implementation-roadmap.md) allows generating
 > unit tests, so the snippets here are illustrative.
 
 The receiver (a.k.a. the **bridge**) reads physical telemetry from USB serial, splits it into
 lines, rejects malformed lines, and forwards valid telemetry to the API
-([receiver/README.md](README.md), [architecture.md](../docs/architecture.md)). Its defining
+([receiver/README.md](README.md), [architecture.md](../../docs/architecture.md)). Its defining
 rule is that it stays **deliberately dumb** — *"if logic becomes complicated it probably
 belongs in the API."* The tests below are largely there to **prove the absence of
 cleverness**: parse, frame, forward, nothing else.
@@ -17,7 +17,7 @@ cleverness**: parse, frame, forward, nothing else.
 
 ## 1. What this component must do (the spec under test)
 
-Good behaviour ([README](../docs/architecture.md)):
+Good behaviour ([README](../../docs/architecture.md)):
 
 ```
 serial line in -> parse -> validate framing -> POST to API
@@ -129,7 +129,7 @@ The receiver must keep reading even if the API is temporarily unreachable.
 
 ## 5. Anti-cleverness checks
 
-These exist to keep the receiver dumb, per [architecture.md](../docs/architecture.md):
+These exist to keep the receiver dumb, per [architecture.md](../../docs/architecture.md):
 
 - **C3** asserts the forwarded payload is unmodified — if you ever feel the urge to enrich or
   recompute here, this test should make you stop and move that logic to the API.
@@ -141,7 +141,7 @@ These exist to keep the receiver dumb, per [architecture.md](../docs/architectur
 
 ## 6. Definition of done
 
-Maps directly to the README's [receiver testing strategy](../docs/architecture.md):
+Maps directly to the README's [receiver testing strategy](../../docs/architecture.md):
 
 - [x] parses valid NDJSON line (B1)
 - [x] rejects malformed JSON (B2)

@@ -33,7 +33,7 @@ Add a folder when its first meaningful responsibility appears.
 
 ## 2. Ground the design in the repository
 
-- `api/` and `receiver/` currently contain guides and TDD plans, not production .NET projects.
+- `../src/api` and `../src/receiver` currently contain guides and TDD plans, not production .NET projects.
 - `react-gui/` is a React + TypeScript + Vite starter. Mantine, MapLibre, SignalR, and the
   proposed frontend test tooling are not installed there yet.
 - `simulators/` contains existing Node/Python bench tools. Keep these separate from the

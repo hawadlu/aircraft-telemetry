@@ -8,7 +8,7 @@ vector PMTiles and raster PNG/JPEG/WebP PMTiles.
 
 Install Node.js and npm using an approved installer (the repository's `.nvmrc`
 records the development version). Copy a converted `.pmtiles` file from the
-personal laptop into `maps/map-data`, then install the Node dependencies:
+personal laptop into `../map-data`, then install the Node dependencies:
 
 ```sh
 cd maps/map-server # from the repository root
@@ -24,7 +24,7 @@ render the map in the browser. Only small byte ranges are read at startup,
 not the entire archive. A browser with WebGL support is required.
 
 The server accepts a map name, `.pmtiles` filename, or explicit path. Bare names
-resolve under `maps/map-data`; explicit relative paths resolve from the current
+resolve under `../map-data`; explicit relative paths resolve from the current
 working directory. Without an argument it selects `map.pmtiles`. `PORT` overrides
 port 3000. Restart after changing or regenerating an archive.
 
@@ -33,7 +33,7 @@ port 3000. Restart after changing or regenerating an archive.
   advertised by that archive, including fallback styling for unfamiliar layers.
 - Other files remain available by filename under `/maps`.
 
-`learningLabs/06-map-ui/02` loads the style and archive through its Vite proxy.
+`../../../learningLabs/06-map-ui/02` loads the style and archive through its Vite proxy.
 The renderer includes land use, water, buildings, roads, paths, railways, other
 lines, POIs, labels and addresses. Click features to inspect their stored tags.
 MapLibre 6 uses local fonts, so labels do not require a remote font server.
@@ -54,7 +54,7 @@ The Python wrapper uses the standard library to invoke **Osmium, Tippecanoe and
 PMTiles**. It does not implement geometry conversion, hand-classify features, or
 filter tag categories. It accepts `.osm` and `.osm.pbf` snapshot files.
 
-From `maps/map-server`, with Python 3.9 or newer:
+From ``, with Python 3.9 or newer:
 
 ```sh
 # Complete source: missing references or geometry errors stop the conversion.
@@ -140,7 +140,7 @@ or additional coastline data if that is required.
 
 ## Equivalent library commands
 
-These are the core commands wrapped by Python. Run from `maps/map-server`.
+These are the core commands wrapped by Python. Run from ``.
 The park requires omitting `--stop-on-error`; inspect `osmium check-refs` output
 first. Use a complete source for the strict example below.
 

@@ -13,7 +13,7 @@ See [viewer setup](Readme.md#view-maps-on-the-work-laptop-nodenpm-only).
 brew install gdal pmtiles
 ```
 
-From `maps/map-server`, convert the supplied Kāpiti dataset:
+From ``, convert the supplied Kāpiti dataset:
 
 ```sh
 python3 convert-geotiff.py \
@@ -23,8 +23,8 @@ python3 convert-geotiff.py \
 
 ```
 
-After conversion, copy `kapiti-coast-2025.pmtiles` into `maps/map-data` on the work
-laptop. From `maps/map-server`, run `npm install` and then
+After conversion, copy `kapiti-coast-2025.pmtiles` into `../map-data` on the work
+laptop. From `..`, run `npm install` and then
 `npm start -- kapiti-coast-2025`. Start lab `06-map-ui/02` as described in its README.
 
 For a single large TIFF:

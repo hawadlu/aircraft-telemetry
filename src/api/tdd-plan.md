@@ -3,21 +3,21 @@
 > **Scope of this document.** This is a *test-driven development plan*, not implementation.
 > It lists the tests to write, the order to write them in, and the behaviour each test
 > pins down. Production code is yours to write — per the
-> [project overview](../docs/project-overview.md) and
-> [AI-use rule](../docs/security-and-working-rules.md), implementation must be written and
-> understood personally. The [implementation roadmap](../docs/implementation-roadmap.md)
+> [project overview](../../docs/project-overview.md) and
+> [AI-use rule](../../docs/security-and-working-rules.md), implementation must be written and
+> understood personally. The [implementation roadmap](../../docs/implementation-roadmap.md)
 > explicitly allows generating unit tests, so the test snippets here are illustrative.
 
 The API is the **central integration point** and the **owner of system state**
-([architecture.md](../docs/architecture.md)). Everything else stays thin, so the API
+([architecture.md](../../docs/architecture.md)). Everything else stays thin, so the API
 carries the most logic and therefore the most tests.
 
 ---
 
 ## 1. What this component must do (the spec under test)
 
-From [api/README.md](README.md), [architecture.md](../docs/architecture.md), and
-[telemetry-schema.md](../docs/telemetry-schema.md):
+From [api/README.md](README.md), [architecture.md](../../docs/architecture.md), and
+[telemetry-schema.md](../../docs/telemetry-schema.md):
 
 - Accept telemetry messages (`POST /api/telemetry`).
 - Validate required fields and value ranges.
@@ -29,7 +29,7 @@ From [api/README.md](README.md), [architecture.md](../docs/architecture.md), and
 - Detect stale / disconnected telemetry.
 - Expose REST endpoints + a SignalR hub for live updates.
 
-Endpoints (from [architecture.md](../docs/architecture.md)):
+Endpoints (from [architecture.md](../../docs/architecture.md)):
 
 ```
 POST /api/telemetry
@@ -85,7 +85,7 @@ test. Name tests `Method_Scenario_ExpectedResult`, as in lab 05.
 
 ### Cycle A — Validation rules (pure, no host)
 
-This is the heart of the contract ([telemetry-schema.md §Validation rules](../docs/telemetry-schema.md)).
+This is the heart of the contract ([telemetry-schema.md §Validation rules](../../docs/telemetry-schema.md)).
 Write one failing test per rule before implementing the validator.
 
 | # | Test | Expectation |
@@ -131,7 +131,7 @@ Write one failing test per rule before implementing the validator.
 ### Cycle E — Sequence-gap detection
 
 Schema example: receive 100, 101, 105 → missing 102,103,104
-([telemetry-schema.md §Sequence gaps](../docs/telemetry-schema.md)).
+([telemetry-schema.md §Sequence gaps](../../docs/telemetry-schema.md)).
 
 | # | Test | Expectation |
 |---|---|---|
@@ -187,7 +187,7 @@ Use `FakeTimeProvider` so tests are instant and deterministic.
 
 ## 5. Test catalogue checklist
 
-The README's [Testing strategy](../docs/architecture.md) names the must-haves —
+The README's [Testing strategy](../../docs/architecture.md) names the must-haves —
 all covered above:
 
 - [x] accepts valid telemetry (A1, H1)
@@ -204,10 +204,10 @@ sequence gaps (E), malformed messages (A11/G3).
 
 ## 6. Definition of done
 
-- Every validation rule in [telemetry-schema.md](../docs/telemetry-schema.md) has at least
+- Every validation rule in [telemetry-schema.md](../../docs/telemetry-schema.md) has at least
   one passing test for both the accept and reject path, with boundary cases.
 - `Simulator → API` works repeatedly without hardware
-  ([roadmap Phase 2 DoD](../docs/implementation-roadmap.md)).
+  ([roadmap Phase 2 DoD](../../docs/implementation-roadmap.md)).
 - No production code reads the clock or the disk directly — both are injected, proven by the
   fact that time/log tests need no real clock or file.
 - All tests are deterministic (no `Thread.Sleep`, no wall-clock dependence, no network).

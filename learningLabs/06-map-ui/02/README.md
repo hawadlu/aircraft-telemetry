@@ -7,7 +7,7 @@ approved installer; Homebrew is not required. The repository's `.nvmrc` records
 the development Node version.
 
 Copy a converted `.pmtiles` archive from your personal laptop into
-`maps/map-data`. From the repository root, start the map server (replace
+`../../../shared/maps`. From the repository root, start the map server (replace
 `queenElizabethPark` with the copied archive's name):
 
 ```sh
@@ -50,14 +50,14 @@ The map supports overzooming to 22. The map server must be running independently
 of the telemetry server.
 
 Convert raw OSM or GeoTIFF data on the **personal laptop** using the Homebrew
-tools documented in the [map server README](../../../maps/map-server/Readme.md).
+tools documented in the [map server README](../../../shared/maps/map-server/Readme.md).
 Only the resulting `.pmtiles` file is needed on the work laptop. The conversion
 scripts, preservation settings, feature audits and source backups stay in that
 separate preparation workflow.
 
 `npm run build` checks TypeScript and builds the UI. `npm run preview` also
 proxies map requests, so leave the map server running when previewing.
-`npm run lint` checks the lab source. In `maps/map-server`, `npm test` verifies
+`npm run lint` checks the lab source. In `../../../shared/maps`, `npm test` verifies
 the server without any conversion tools installed.
 
 ## Aerial imagery
@@ -68,5 +68,5 @@ automatically supplies a raster style, and the UI displays photographic colours.
 Only the supplied imagery footprint is covered. The aircraft marker and zoom
 controls work as before; OSM tag inspection applies to vector maps only.
 
-See [GeoTIFF conversion instructions](../../../maps/map-server/GEOTIFF.md) for
+See [GeoTIFF conversion instructions](../../../shared/maps/map-server/GEOTIFF.md) for
 single TIFFs and directories of imagery tiles.
