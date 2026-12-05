@@ -47,9 +47,7 @@ apiGroup.MapPost("/postTelemetry", async (HttpRequest request) =>
 
     await AppendRawTelemetry(rawJson);
 
-    var systemTelemetry = new SystemTelemetryDataPoint(
-        telemetry,
-        DateTimeOffset.UtcNow);
+    var systemTelemetry = new SystemTelemetryDataPoint(telemetry, DateTimeOffset.UtcNow, 0);
 
     return Results.Created("/api/postTelemetry", systemTelemetry);
 });

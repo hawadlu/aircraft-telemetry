@@ -16,7 +16,7 @@ app.MapHealthChecks("/health");
 
 apiGroup.MapPost("/postTelemetry", (TelemetryDataPoint telemetry) =>
 {
-    SystemTelemetryDataPoint systemTelemetry = new SystemTelemetryDataPoint(telemetry, DateTimeOffset.UtcNow);
+    SystemTelemetryDataPoint systemTelemetry = new SystemTelemetryDataPoint(telemetry, DateTimeOffset.UtcNow, 0);
     return Results.Created("/api/postTelemetry", systemTelemetry);
 });
 

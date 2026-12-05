@@ -16,7 +16,7 @@ namespace DealingWithErrors {
 				if (result is null) return new ParsedData(Utilities.JSONCode.UnknownError);
 
 				// In reality the DateTimeOffset would come from the ground station.
-				SystemTelemetryDataPoint systemTelemetryDataPoint = new SystemTelemetryDataPoint(result, DateTimeOffset.Now);
+				SystemTelemetryDataPoint systemTelemetryDataPoint = new SystemTelemetryDataPoint(result, DateTimeOffset.Now, 0);
 				return new ParsedData(Utilities.JSONCode.OK, systemTelemetryDataPoint);
 			}
 

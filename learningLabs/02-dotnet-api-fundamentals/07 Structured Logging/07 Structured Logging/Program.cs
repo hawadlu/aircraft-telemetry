@@ -39,9 +39,7 @@ apiGroup.MapPost("/postTelemetry", async (HttpRequest request, ILogger<Program> 
             return Results.BadRequest("Telemetry body is required.");
         }
 
-        var systemTelemetry = new SystemTelemetryDataPoint(
-            telemetry,
-            DateTimeOffset.UtcNow);
+        var systemTelemetry = new SystemTelemetryDataPoint(telemetry, DateTimeOffset.UtcNow, 0);
 
         logger.LogInformation("Successfully created telemetry seq: {Seq}", telemetry?.Seq);
         await AppendRawTelemetry(rawJson);

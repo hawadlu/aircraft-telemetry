@@ -16,7 +16,7 @@ public record SystemTelemetryDataPoint : TelemetryDataPoint {
 
 	// Copy constructor mapping the base person
 	[SetsRequiredMembers]
-	public SystemTelemetryDataPoint(TelemetryDataPoint telemetry, DateTimeOffset systemDateTimeOffset)
+	public SystemTelemetryDataPoint(TelemetryDataPoint telemetry, DateTimeOffset systemDateTimeOffset, Double GroundSpeedKmh)
 	{
 		this.Type = telemetry.Type;
 		this.Version = telemetry.Version;
@@ -30,6 +30,8 @@ public record SystemTelemetryDataPoint : TelemetryDataPoint {
 
 		// This is time that the ground receiver sends
 		this.ReceivedTimeUtc = systemDateTimeOffset;
+		
+		this.GroundSpeedKmh = GroundSpeedKmh;
 	}
 
 }

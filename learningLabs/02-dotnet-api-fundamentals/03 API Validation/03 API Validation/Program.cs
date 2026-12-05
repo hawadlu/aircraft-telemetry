@@ -18,9 +18,7 @@ var apiGroup = app.MapGroup("/api");
 
 apiGroup.MapPost("/postTelemetry", (TelemetryDataPoint telemetry) =>
     {
-        var systemTelemetry = new SystemTelemetryDataPoint(
-            telemetry,
-            DateTimeOffset.UtcNow);
+        var systemTelemetry = new SystemTelemetryDataPoint(telemetry, DateTimeOffset.UtcNow, 0);
 
         return Results.Created("/api/postTelemetry", systemTelemetry);
     })

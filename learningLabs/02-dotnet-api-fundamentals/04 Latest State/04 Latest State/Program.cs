@@ -13,9 +13,7 @@ SystemTelemetryDataPoint? lastData = null;
 
 apiGroup.MapPost("/telemetry", (TelemetryDataPoint telemetry) =>
 {
-    var systemTelemetry = new SystemTelemetryDataPoint(
-        telemetry,
-        DateTimeOffset.UtcNow);
+    var systemTelemetry = new SystemTelemetryDataPoint(telemetry, DateTimeOffset.UtcNow, 0);
 
     lastData = systemTelemetry;
 

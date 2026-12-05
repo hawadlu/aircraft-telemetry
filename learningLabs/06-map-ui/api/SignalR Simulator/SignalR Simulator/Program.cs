@@ -82,7 +82,7 @@ public sealed class MessagePublisher(
                 // Upcast to a SystemDataTelemetryPoint
                 // todo ignoring the null case for now
                 DateTimeOffset receivedTime = point.TimestampUtc.AddSeconds(1);
-                SystemTelemetryDataPoint systemTelemetryDataPoint = new SystemTelemetryDataPoint(point, receivedTime);
+                SystemTelemetryDataPoint systemTelemetryDataPoint = new SystemTelemetryDataPoint(point, receivedTime, 0);
                 points.Add(systemTelemetryDataPoint);
             }
 

@@ -1,3 +1,5 @@
+using DotnetTelemetrySchema;
+
 namespace _05;
 
 public class ParsedData

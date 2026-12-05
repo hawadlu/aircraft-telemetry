@@ -16,9 +16,7 @@ apiGroup.MapPost("/telemetry", (TelemetryDataPoint telemetry) =>
     Console.WriteLine("Incoming telemetry data point");
     // todo ignoring the null case for now
     // TelemetryDataPoint telemetry = JsonSerializer.Deserialize<TelemetryDataPoint>(jsonTelemetry);
-    var systemTelemetry = new SystemTelemetryDataPoint(
-        telemetry,
-        DateTimeOffset.UtcNow);
+    var systemTelemetry = new SystemTelemetryDataPoint(telemetry, DateTimeOffset.UtcNow, 0);
 
     lastData = systemTelemetry;
 
