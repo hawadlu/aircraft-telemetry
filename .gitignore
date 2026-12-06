@@ -11,3 +11,4 @@ package-lock.json
 /shared/maps/map-data/
 /simulators/testData/**
 **/testData.ndjson
+/maps/map-data/**
