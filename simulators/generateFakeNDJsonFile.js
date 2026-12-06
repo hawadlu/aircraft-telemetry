@@ -13,6 +13,8 @@ function* generateLines(count) {
   const centreLon = 174.973096;
   const earthRadius = 6378137;
   const radius = 250;
+
+  // telemetryDataPoint doesn't actually send the speed, but keep it here so that a fake path can be accurately drawn.
   const speedKmh = 45;
   const angularStep = speedKmh / 3.6 / radius;
   const degrees = radians => radians * 180 / Math.PI;
@@ -33,7 +35,6 @@ function* generateLines(count) {
         east / (earthRadius * Math.cos(centreLat * Math.PI / 180))
       ), 7),
       altitudeMetres: round(120 + 5 * Math.sin(angle / 2), 2),
-      groundSpeedKmh: speedKmh,
       headingDegrees: round((degrees(angle) + 90) % 360, 2) || 360,
       batteryVolts: round(12.6 - 1.8 * (1 - Math.exp(-i / 3600)), 3),
     };
