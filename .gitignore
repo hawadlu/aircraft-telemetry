@@ -3,7 +3,7 @@
 **/bin/
 **/obj/
 .DS_Store
-/react-gui/node_modules/
+/src/react-gui/node_modules/
 /map-server/mapServer.txt
 /learningLabs/**/logs/
 /**/node_modules/

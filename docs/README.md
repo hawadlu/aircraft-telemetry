@@ -1,6 +1,6 @@
 # Documentation
 
-System-level documentation for the aircraft telemetry project. Each sub-project (`../src/api`, `simulator/`, `../src/receiver`, `react-gui/`) keeps its own README + TDD plan for local build/run/test detail; the files here explain the decisions that cut across all of them.
+System-level documentation for the aircraft telemetry project. Each sub-project (`../src/api`, `simulator/`, `../src/receiver`, `../src/react-gui`) keeps its own README + TDD plan for local build/run/test detail; the files here explain the decisions that cut across all of them.
 
 ## Index
 
