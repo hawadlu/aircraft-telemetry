@@ -1,9 +1,9 @@
 # Telemetry GUI — TDD Plan
 
 > **Scope of this document.** A *test-driven development plan*, not implementation. Production
-> code is yours to write — per the [project overview](../docs/project-overview.md) and
-> [AI-use rule](../docs/security-and-working-rules.md), implementation must be written and
-> understood personally. The [roadmap](../docs/implementation-roadmap.md) allows generating
+> code is yours to write — per the [project overview](../../docs/project-overview.md) and
+> [AI-use rule](../../docs/security-and-working-rules.md), implementation must be written and
+> understood personally. The [roadmap](../../docs/implementation-roadmap.md) allows generating
 > unit tests, so the snippets here are illustrative.
 
 The GUI is a **presentation layer only** ([react-gui/README.md](README.md)). It consumes the
@@ -16,7 +16,7 @@ correctness, which is the API's job.
 ## 1. What this component must do (the spec under test)
 
 From [react-gui/README.md](README.md) and the main
-[README](../docs/ui-concepts.md):
+[README](../../docs/ui-concepts.md):
 
 - Show current aircraft state: altitude, speed, heading, battery, GPS status.
 - Show a moving map with an aircraft marker at the latest coordinates.
@@ -44,7 +44,7 @@ The project is React 19 + TypeScript + Vite. The natural, Vite-native stack:
 | API / SignalR mocking | **MSW** (Mock Service Worker) |
 | Time control (stale/disconnected) | `vi.useFakeTimers()` |
 
-These are **not yet in `package.json`** — adding them is the first step (a devDependency
+These are **not yet in `../../package.json`** — adding them is the first step (a devDependency
 change, not implementation). Add a `"test": "vitest"` script.
 
 **Design-for-testability rules to follow as you go:**
@@ -140,7 +140,7 @@ This is an explicit README failure state and deserves its own test.
 
 ## 5. Checklist mapping (README GUI checks)
 
-The README's [GUI tests/manual checks](../docs/ui-concepts.md) — now automated where
+The README's [GUI tests/manual checks](../../docs/ui-concepts.md) — now automated where
 possible:
 
 - [x] shows latest telemetry (A1)

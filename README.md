@@ -24,7 +24,7 @@ Every component except the **telemetry contract** is replaceable — the schema 
 | [`shared/maps/`](shared/maps/) | Map data and local map server |
 | [`simulators/`](simulators/) | Vibecoded test tooling (serial fakes, GPX→NDJSON generator) |
 | [`src/api/`](src/api/) · [`src/receiver/`](src/receiver/) | API and receiver plans |
-| [`react-gui/`](react-gui/) | React GUI project and plan |
+| [`src/react-gui`](src/react-gui/) | React GUI project and plan |
 
 ## Start here
 
