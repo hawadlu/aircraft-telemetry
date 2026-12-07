@@ -14,7 +14,12 @@ fakeData = [{"type":"telemetry","version":1,"seq":1,"timestampUtc":"2026-12-06T0
 {"type":"telemetry","version":1,"seq":9,"timestampUtc":"2026-12-06T02:12:10.000Z","lat":-40.9558075,"lon":174.9742541,"altitudeMetres":120.99,"headingDegrees":112.92,"batteryVolts":12.596},
 {"type":"telemetry","version":1,"seq":10,"timestampUtc":"2026-12-06T02:12:11.000Z","lat":-40.9558538,"lon":174.9743895,"altitudeMetres":121.12,"headingDegrees":115.78,"batteryVolts":12.596}]
 
+led = machine.Pin('LED', machine.Pin.OUT) #configure LED Pin as an output pin and create and led object for Pin class
+
 while True:
     for item in fakeData:
+        led.Value(True)
         print(json.dumps(item))
-        time.sleep(1)
+        time.sleep(0.1)
+        led.Value(False)
+        time.sleep(0.1)
