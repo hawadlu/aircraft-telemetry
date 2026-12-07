@@ -946,23 +946,29 @@ Visual status is useful when serial logs are not visible.
 
 ---
 
-## Lab 08.4: Debug Probe Setup
-
+## Lab 08.4: MicroPython Debugging in VS Code
+<i>Note: This lab was completed while doing labs 1 - 3 and using a debugger then</i>
 ### Goal
 
-Set up SWD debugging for Pico firmware.
+Set up and use the VS Code MicroPython debugging extension to debug Raspberry Pi Pico firmware over USB.
 
 ### What this teaches
 
-This teaches hardware debugging, breakpoints, stepping, and the difference between logging and debugging.
+This teaches source-level debugging, breakpoints, stepping through code, inspecting variables, and the difference between logging and interactive debugging.
 
 ### Success measure
 
-A simple firmware program can be paused, stepped through, and inspected.
+A MicroPython program running on the physical Pico can be paused at a breakpoint, stepped through line by line, and have its variables inspected within VS Code.
 
 ### Main project relevance
 
-This is needed when firmware behaviour gets too awkward for print debugging alone.
+This provides a more efficient way to investigate firmware behaviour as complexity increases, particularly when debugging sensor readings, telemetry generation, and timing issues.
+
+### Hardware requirements
+
+- Raspberry Pi Pico
+- USB data cable
+- VS Code with the MicroPython debugging extension
 
 ---
 
