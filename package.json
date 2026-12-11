@@ -1,7 +1,14 @@
 {
   "dependencies": {
+    "@mantine/core": "^9.9.1",
+    "@mantine/hooks": "^9.9.1",
     "cors": "^2.8.6",
     "express": "^5.2.1",
     "pmtiles": "^4.5.0"
+  },
+  "devDependencies": {
+    "postcss": "^8.5.34",
+    "postcss-preset-mantine": "^1.18.0",
+    "postcss-simple-vars": "^7.0.1"
   }
 }
