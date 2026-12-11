@@ -4,6 +4,9 @@ The *why* behind the hardware — phases, decisions, pin plan, and safety rules.
 
 > **For what to buy, where, options and prices → [`../../components/README.md`](../../components/README.md). For the buy order → [`../../components/purchase-sequence.md`](../../components/purchase-sequence.md).** This doc is strategy, not a shopping list.
 
+    For the airframe layout, see the [HobbyKing Tundra sensor placement
+diagram](tundra-sensor-placement.md).
+
 ## Principle
 
 Build the software pipeline first; add hardware only when it proves a specific part of the system. Every physical component stays replaceable behind the telemetry contract.
