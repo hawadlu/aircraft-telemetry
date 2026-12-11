@@ -12,3 +12,4 @@ package-lock.json
 /simulators/testData/**
 **/testData.ndjson
 /maps/map-data/**
+/src/react-gui/dist/

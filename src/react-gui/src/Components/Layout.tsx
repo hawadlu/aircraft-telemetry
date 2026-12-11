@@ -12,7 +12,7 @@ export const Layout = () => {
 				align="stretch"
 				wrap="nowrap"
 				style={{ flexDirection: "row" }}>
-				<Map />
+				<Map position={null} />
 				<Camera />
 			</Group>
 			<Panel />
