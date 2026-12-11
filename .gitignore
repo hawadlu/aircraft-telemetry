@@ -13,3 +13,4 @@ package-lock.json
 **/testData.ndjson
 /maps/map-data/**
 /src/react-gui/dist/
+/shared/maps/map-server/map-data/
