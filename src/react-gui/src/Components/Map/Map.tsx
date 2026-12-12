@@ -3,12 +3,8 @@ import * as maplibregl from "maplibre-gl";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import { Protocol } from "pmtiles";
 import "maplibre-gl/dist/maplibre-gl.css";
-
-type AircraftPosition = {
-	lat: number;
-	lng: number;
-	heading: number;
-};
+import type {AircraftPosition} from "../shared/types.ts";
+import {MAX_TRAIL_POINTS} from "../shared/constants.ts";
 
 const protocol = new Protocol();
 maplibregl.addProtocol("pmtiles", protocol.tile);
@@ -171,6 +167,11 @@ export function Map({ position }: { position: AircraftPosition | null }) {
 		const previous = trailRef.current.at(-1);
 		if (!previous || previous[0] !== coordinates[0] || previous[1] !== coordinates[1]) {
 			trailRef.current.push(coordinates);
+
+			// Stop the trail growing exponentially. This value can be tweaked after experimentation
+			if (trailRef.current.length > MAX_TRAIL_POINTS) {
+				trailRef.current.shift();
+			}
 		}
 
 		if (mapRef.current) updateAircraft(mapRef.current, position);
