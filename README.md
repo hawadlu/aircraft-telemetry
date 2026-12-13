@@ -23,8 +23,8 @@ Every component except the **telemetry contract** is replaceable — the schema 
 | [`shared/DotnetTelemetrySchema/`](shared/DotnetTelemetrySchema/) | Shared C# telemetry types |
 | [`shared/maps/`](shared/maps/) | Map data and local map server |
 | [`simulators/`](simulators/) | Vibecoded test tooling (serial fakes, GPX→NDJSON generator) |
-| [`src/api/`](src/api/) · [`src/receiver/`](src/receiver/) | API and receiver plans |
-| [`src/react-gui`](src/react-gui/) | React GUI project and plan |
+| [`components`](components/api/) · [`components`](components/receiver/) | API and receiver plans |
+| [`components`](components/react-gui/) | React GUI project and plan |
 
 ## Start here
 

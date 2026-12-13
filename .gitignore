@@ -3,7 +3,7 @@
 **/bin/
 **/obj/
 .DS_Store
-/src/react-gui/node_modules/
+/components/react-gui/node_modules/
 /map-server/mapServer.txt
 /learningLabs/**/logs/
 /**/node_modules/
@@ -12,5 +12,5 @@ package-lock.json
 /simulators/testData/**
 **/testData.ndjson
 /maps/map-data/**
-/src/react-gui/dist/
+/components/react-gui/dist/
 /shared/maps/map-server/map-data/
