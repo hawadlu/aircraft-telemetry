@@ -1,80 +1,41 @@
-using Microsoft.AspNetCore.SignalR;
-using Microsoft.AspNetCore.SignalR.Client;
-
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddSignalR();
-builder.Services.AddHostedService<PublisherListener>();
-
-// 1. Define the policy BEFORE builder.Build()
-builder.Services.AddCors(options =>
-{
-    options.AddPolicy("SignalRPolicy", policy =>
-    {
-        policy.WithOrigins("http://localhost:5173") // Vite frontend
-            .AllowAnyHeader()
-            .AllowAnyMethod()
-            .AllowCredentials();
-    });
-});
+// Add services to the container.
+// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+builder.Services.AddOpenApi();
 
 var app = builder.Build();
-app.UseCors("SignalRPolicy");
-app.MapHub<RelayHub>("/events");
-app.Run("http://localhost:5002");
 
-public sealed class RelayHub : Hub
+// Configure the HTTP request pipeline.
+if (app.Environment.IsDevelopment())
 {
+    app.MapOpenApi();
 }
 
-public sealed record Message(string Text);
+app.UseHttpsRedirection();
 
-public sealed class PublisherListener(
-    IHubContext<RelayHub> relayHub,
-    ILogger<PublisherListener> logger)
-    : BackgroundService
+var summaries = new[]
 {
-    protected override async Task ExecuteAsync(
-        CancellationToken stoppingToken)
-    {
-        await using var connection = new HubConnectionBuilder()
-            .WithUrl("http://localhost:5001/events")
-            .WithAutomaticReconnect()
-            .Build();
+    "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
+};
 
-        connection.On<Message>(
-            "MessagePublished",
-            async message =>
-            {
-                logger.LogInformation(
-                    "Received: {Message}",
-                    message.Text);
-
-                // Pass messages to the UI
-                await relayHub.Clients.All.SendAsync(
-                    "MessagePublished",
-                    message,
-                    stoppingToken);
-            });
-
-        while (!stoppingToken.IsCancellationRequested)
+app.MapGet("/weatherforecast",
+        () =>
         {
-            try
-            {
-                await connection.StartAsync(stoppingToken);
-                logger.LogInformation("Connected to PublisherService");
-                break;
-            }
-            catch when (!stoppingToken.IsCancellationRequested)
-            {
-                logger.LogWarning("Connection failed; retrying");
+            var forecast = Enumerable.Range(1, 5).Select(index =>
+                    new WeatherForecast(
+                        DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
+                        Random.Shared.Next(-20, 55),
+                        summaries[Random.Shared.Next(summaries.Length)]
+                    ))
+                .ToArray();
+            return forecast;
+        })
+    .WithName("GetWeatherForecast");
 
-                await Task.Delay(
-                    TimeSpan.FromSeconds(2),
-                    stoppingToken);
-            }
-        }
+app.Run();
 
-        await Task.Delay(Timeout.Infinite, stoppingToken);
-    }
+record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
+{
+    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
 }
