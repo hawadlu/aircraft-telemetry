@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../../shared/DotnetTelemetrySchema/DotnetTelemetrySchema/DotnetTelemetrySchema.csproj" />
+  <Project Path="serial-interceptor/serial-interceptor.csproj" />
+</Solution>
