@@ -41,6 +41,7 @@ public sealed class PublisherListener(
             .WithUrl("http://localhost:5001/events")
             .WithAutomaticReconnect()
             .Build();
+        
 
         connection.On<Message>(
             "MessagePublished",
