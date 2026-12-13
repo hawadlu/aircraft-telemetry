@@ -1,6 +1,6 @@
 # Components Shopping List
 
-A practical buy-list for the aircraft telemetry payload. This is the **"what to buy and where"** artifact — see [`../docs/hardware/hardware-plan.md`](../docs/hardware/hardware-plan.md) for the *why* (phasing, architecture, hard rules), and [`purchase-sequence.md`](purchase-sequence.md) for the ***when*** (which parts each lab milestone needs, so you buy in order).
+A practical buy-list for the aircraft telemetry payload. This is the **"what to buy and where"** artifact — see [`../hardware/hardware-plan.md`](../hardware/hardware-plan.md) for the *why* (phasing, architecture, hard rules), and [`purchase-sequence.md`](purchase-sequence.md) for the ***when*** (which parts each lab milestone needs, so you buy in order).
 
 **Scope:** the complete **telemetry** system — airborne transmitter + ground receiver + bench gear — **plus the ground-side hook to bring an FPV feed into the GUI as a webcam** (§6.6 — capture device TBD until you pick which FPV gear to use). The **airborne FPV video link itself** (camera, 5.8 GHz / digital Tx, goggles) is tracked separately.
 
@@ -243,7 +243,7 @@ The Pico has one onboard LED (GP25). For real status (power / GPS lock / radio l
 
 **FPV receiver: TBD.** You have FPV hardware on hand — we'll choose the capture path once you've decided **which receiver/goggles to use**, since that sets the video output type (analog composite vs HDMI).
 
-The only firm requirement is locked in now: the capture device must be **UVC (USB Video Class)** so macOS sees it as a plug-and-play webcam and the React GUI reads it via `navigator.mediaDevices.getUserMedia()` to composite the HUD on top (see [`../docs/assets/ui-mockups`](../docs/assets/ui-mockups) `03`/`04`).
+The only firm requirement is locked in now: the capture device must be **UVC (USB Video Class)** so macOS sees it as a plug-and-play webcam and the React GUI reads it via `navigator.mediaDevices.getUserMedia()` to composite the HUD on top (see [`../assets/ui-mockups`](../assets/ui-mockups) `03`/`04`).
 
 > **→ Pico interface:** none — this is **Mac-side only** and uses **no Pico pins**.
 

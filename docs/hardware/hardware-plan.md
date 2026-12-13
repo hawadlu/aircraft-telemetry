@@ -2,7 +2,7 @@
 
 The *why* behind the hardware — phases, decisions, pin plan, and safety rules.
 
-> **For what to buy, where, options and prices → [`../../components/README.md`](../../components/README.md). For the buy order → [`../../components/purchase-sequence.md`](../../components/purchase-sequence.md).** This doc is strategy, not a shopping list.
+> **For what to buy, where, options and prices → [`../components`](../components/README.md). For the buy order → [`../components`](../components/purchase-sequence.md).** This doc is strategy, not a shopping list.
 
     For the airframe layout, see the [HobbyKing Tundra sensor placement
 diagram](tundra-sensor-placement.md).
@@ -37,7 +37,7 @@ GPIO          -> status LED
 VSYS          -> regulated 5V in
 ```
 
-Full pin budget and I2C addresses are in [`../../components/README.md`](../../components/README.md) §8.
+Full pin budget and I2C addresses are in [`../components`](../components/README.md) §8.
 
 ## Power
 

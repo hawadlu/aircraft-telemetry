@@ -265,7 +265,7 @@ react-gui/src/
 ```
 
 Keep related behaviour together rather than scattering each feature across enormous global
-`components/`, `hooks/`, `services/`, and `utils/` folders. Only move something to `shared/`
+`components`, `hooks/`, `services/`, and `utils/` folders. Only move something to `shared/`
 after it has a genuinely shared use.
 
 **One dashboard-level owner subscribes to telemetry.** Cards, log, and map receive props.

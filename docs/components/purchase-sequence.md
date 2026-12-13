@@ -1,6 +1,6 @@
 # Hardware Purchase Sequence
 
-Ordered by the lab **milestones** in [`../learningLabs/learning_labs_README.md`](../learningLabs/learning_labs_README.md), so you only ever buy what the *next* milestone actually needs. For product options, prices and links, see [`README.md`](README.md) — this doc is just the *when*.
+Ordered by the lab **milestones** in [`../learningLabs/learning_labs_README.md`](../learningLabs/learning_labs_README.md), so you only ever buy what the *next* milestone actually needs. For product options, prices and links, see [`../../README.md`](README.md) — this doc is just the *when*.
 
 **Principle (from your own labs):** *"Do not start by buying more hardware."* The first three milestones need none, so the money stays in your pocket until the software spine works.
 

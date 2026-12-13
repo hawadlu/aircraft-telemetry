@@ -16,7 +16,7 @@ System-level documentation for the aircraft telemetry project. Each sub-project 
 | [security-and-working-rules.md](security-and-working-rules.md) | Device/network rules + the AI-use rule |
 | [hardware/hardware-plan.md](hardware/hardware-plan.md) | Hardware strategy: phases, pin plan, hard rules |
 
-**Related folders:** [`../learningLabs/`](../learningLabs/) (lab definitions) · [`../components/`](../components/) (hardware buy-list + order) · [`../simulators/`](../simulators/) (test tooling).
+**Related folders:** [`../learningLabs/`](../learningLabs/) (lab definitions) · [`components`](components/) (hardware buy-list + order) · [`../simulators/`](../simulators/) (test tooling).
 
 ## Reading order
 

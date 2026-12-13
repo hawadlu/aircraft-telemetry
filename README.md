@@ -19,7 +19,7 @@ Every component except the **telemetry contract** is replaceable — the schema 
 | [`docs/implementation-roadmap.md`](docs/implementation-roadmap.md) | **The build order** — which labs to do, then what to build |
 | [`docs/telemetry-schema.md`](docs/telemetry-schema.md) | **The data contract** (NDJSON v1) |
 | [`learningLabs/`](learningLabs/) | Learning-lab definitions |
-| [`components/`](components/) | Hardware shopping list + buy order |
+| [`docs/components`](docs/components/) | Hardware shopping list + buy order |
 | [`shared/DotnetTelemetrySchema/`](shared/DotnetTelemetrySchema/) | Shared C# telemetry types |
 | [`shared/maps/`](shared/maps/) | Map data and local map server |
 | [`simulators/`](simulators/) | Vibecoded test tooling (serial fakes, GPX→NDJSON generator) |

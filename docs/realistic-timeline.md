@@ -1,6 +1,6 @@
 # Realistic Timeline (paced for ~5–6 h/week, burnout-aware)
 
-*Written 2026-06, calibrated to an experienced-developer profile. Companion to [`implementation-roadmap.md`](implementation-roadmap.md) (optimistic phase durations) and the milestones in [`../learningLabs/learning_labs_README.md`](../learningLabs/learning_labs_README.md). Hardware buying is sequenced in [`../components/purchase-sequence.md`](../components/purchase-sequence.md).*
+*Written 2026-06, calibrated to an experienced-developer profile. Companion to [`implementation-roadmap.md`](implementation-roadmap.md) (optimistic phase durations) and the milestones in [`../learningLabs/learning_labs_README.md`](../learningLabs/learning_labs_README.md). Hardware buying is sequenced in [`components`](components/purchase-sequence.md).*
 
 This is a **direction to steer by, not a schedule to hit 100%**. Every number is a range with slack, and the [wiggle-room section](#wiggle-room--getting-ahead-or-falling-behind) tells you how to speed up or coast on purpose.
 
