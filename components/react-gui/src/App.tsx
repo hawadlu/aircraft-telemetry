@@ -1,7 +1,7 @@
 import './App.css'
-import { Layout } from "./Components";
+import { Layout } from "./components";
 import { MantineProvider } from "@mantine/core";
-import {useSignalR} from "./Components/hooks/useSignalR.ts";
+import {useSignalR} from "./components/hooks/useSignalR.ts";
 
 function App() {
     // Connect to the api
