@@ -1,4 +1,0 @@
-<Solution>
-  <Project Path="../../../shared/DotnetTelemetrySchema/DotnetTelemetrySchema/DotnetTelemetrySchema.csproj" />
-  <Project Path="07-Serial-Bridge/07-Serial-Bridge.csproj" />
-</Solution>

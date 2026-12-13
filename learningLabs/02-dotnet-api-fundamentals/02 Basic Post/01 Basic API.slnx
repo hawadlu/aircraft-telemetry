@@ -1,4 +1,0 @@
-<Solution>
-  <Project Path="../../../shared/DotnetTelemetrySchema/DotnetTelemetrySchema/DotnetTelemetrySchema.csproj" />
-  <Project Path="01 Basic API/01 Basic API.csproj" />
-</Solution>

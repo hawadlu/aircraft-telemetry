@@ -1,4 +1,0 @@
-<Solution>
-  <Project Path="../../../../shared/DotnetTelemetrySchema/DotnetTelemetrySchema/DotnetTelemetrySchema.csproj" />
-  <Project Path="02 Posting Simulator/02 Posting Simulator.csproj" />
-</Solution>

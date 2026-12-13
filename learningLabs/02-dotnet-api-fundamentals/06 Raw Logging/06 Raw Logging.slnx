@@ -1,4 +1,0 @@
-<Solution>
-  <Project Path="../../../shared/DotnetTelemetrySchema/DotnetTelemetrySchema/DotnetTelemetrySchema.csproj" />
-  <Project Path="06 Raw Logging/06 Raw Logging.csproj" />
-</Solution>
