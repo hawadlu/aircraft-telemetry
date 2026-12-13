@@ -21,13 +21,13 @@ public record TelemetryDataPoint
 	public required double Lat { get; init; }
 
 	[Range(-180, 180)]
-	public required double Lon { get; init; }
+	public required double Lng { get; init; }
 
 	[Range(0, int.MaxValue)]
 	public required double AltitudeMetres { get; init; }
 
 	[Range(0.01, 360)]
-	public required double HeadingDegrees { get; init; }
+	public required double Heading { get; init; }
 
 	[Range(0, 100)]
 	public required double BatteryVolts { get; init; }

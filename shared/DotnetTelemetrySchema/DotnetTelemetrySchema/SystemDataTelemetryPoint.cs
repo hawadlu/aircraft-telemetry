@@ -23,9 +23,9 @@ public record SystemTelemetryDataPoint : TelemetryDataPoint {
 		this.Seq = telemetry.Seq;
 		this.TimestampUtc = telemetry.TimestampUtc;
 		this.Lat = telemetry.Lat;
-		this.Lon = telemetry.Lon;
+		this.Lng = telemetry.Lng;
 		this.AltitudeMetres = telemetry.AltitudeMetres;
-		this.HeadingDegrees = telemetry.HeadingDegrees;
+		this.Heading = telemetry.Heading;
 		this.BatteryVolts = telemetry.BatteryVolts;
 
 		// This is time that the ground receiver sends
