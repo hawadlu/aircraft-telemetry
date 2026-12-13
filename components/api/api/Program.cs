@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.SignalR;
 using Microsoft.AspNetCore.SignalR.Client;
+using DotnetTelemetrySchema;
 
 var builder = WebApplication.CreateBuilder(args);
 
