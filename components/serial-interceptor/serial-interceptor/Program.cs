@@ -36,14 +36,14 @@ public sealed class MessagePublisher(
             List<TelemetryDataPoint> telemetryDataPoints =
                 PointSimulator.getTelemetryDataPoints(1000);
 
-            List<SystemTelemetryDataPoint> systemTelemetryDataPoints =
-                PointSimulator.getSystemDataTelemetryPoints(telemetryDataPoints);
+            // List<SystemTelemetryDataPoint> systemTelemetryDataPoints =
+            //     PointSimulator.getSystemDataTelemetryPoints(telemetryDataPoints);
 
             logger.LogInformation("Finished creating data");
 
             while (!stoppingToken.IsCancellationRequested)
             {
-                foreach (SystemTelemetryDataPoint point in systemTelemetryDataPoints)
+                foreach (TelemetryDataPoint point in telemetryDataPoints)
                 {
                     transmitData(point, stoppingToken);
 
@@ -53,7 +53,7 @@ public sealed class MessagePublisher(
         }
     }
     
-    private async Task transmitData(SystemTelemetryDataPoint point, CancellationToken stoppingToken)
+    private async Task transmitData(TelemetryDataPoint point, CancellationToken stoppingToken)
     {
         var message = new Message(
             JsonSerializer.Serialize(point));
