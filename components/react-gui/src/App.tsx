@@ -8,8 +8,7 @@ function App() {
     const state = useSignalR();
   return (
       <MantineProvider>
-          <p>{JSON.stringify(state)}</p>
-        <Layout />
+        <Layout position={state.position} />
       </MantineProvider>
   )
 }

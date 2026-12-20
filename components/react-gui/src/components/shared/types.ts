@@ -22,6 +22,7 @@ export type AircraftPosition = {
 export const Action = {
     ADD_MESSAGE: "ADD_MESSAGE",
     SET_STATUS: "SET_STATUS",
+    SET_POSITION: "SET_POSITION",
     CLEAR_FEED: "CLEAR_FEED"
 } as const;
 

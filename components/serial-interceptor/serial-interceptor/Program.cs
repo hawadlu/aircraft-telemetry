@@ -24,18 +24,25 @@ public sealed class MessagePublisher(
     ILogger<MessagePublisher> logger)
     : BackgroundService
 {
+    private const bool SIM = true;
+    
     protected override async Task ExecuteAsync(
         CancellationToken stoppingToken)
     {
-        List<TelemetryDataPoint> telemetryDataPoints = getTelemetryDataPoints(10);
-        List<SystemTelemetryDataPoint> systemTelemetryDataPoints = getSystemDataTelemetryPoints(telemetryDataPoints);
-        Console.WriteLine("Finished creating data");
-        
+        List<TelemetryDataPoint> telemetryDataPoints =
+            getTelemetryDataPoints(100);
+
+        List<SystemTelemetryDataPoint> systemTelemetryDataPoints =
+            getSystemDataTelemetryPoints(telemetryDataPoints);
+
+        logger.LogInformation("Finished creating data");
+
         while (!stoppingToken.IsCancellationRequested)
         {
-            for (int i = 0; i < telemetryDataPoints.Count; i++)
+            foreach (SystemTelemetryDataPoint point in systemTelemetryDataPoints)
             {
-                var message = new Message(JsonSerializer.Serialize(telemetryDataPoints[i]));
+                var message = new Message(
+                    JsonSerializer.Serialize(point));
 
                 await hub.Clients.All.SendAsync(
                     "MessagePublished",
@@ -46,9 +53,7 @@ public sealed class MessagePublisher(
                     "Published: {Text}",
                     message.Text);
 
-                await Task.Delay(
-                    TimeSpan.FromMilliseconds(500),
-                    stoppingToken);
+                await Task.Delay(500, stoppingToken);
             }
         }
     }
@@ -70,34 +75,71 @@ public sealed class MessagePublisher(
 
             return points;
         }
+    
+    private List<TelemetryDataPoint> getTelemetryDataPoints(int numPoints)
+    {
+        DateTimeOffset timestamp =
+            DateTimeOffset.Parse("2026-01-01T00:00:00Z");
 
+        List<TelemetryDataPoint> points = new();
 
-        private List<TelemetryDataPoint> getTelemetryDataPoints(int numPoints)
+        for (int i = 0; i < numPoints; i++)
         {
-            DateTimeOffset dateTimeOffset = DateTimeOffset.Parse("2026-01-01T00:00:00Z");
-            List<TelemetryDataPoint> points = new List<TelemetryDataPoint>();
-            for (int i = 0; i < numPoints; i++)
-            {
-                double[] coordinates = calculateCoordinates(i, numPoints);
+            double[] coordinates = calculateCoordinates(i, numPoints);
 
-                TelemetryDataPoint point = new TelemetryDataPoint
-                {
-                    Type = "telemetry",
-                    Version = 1,
-                    Seq = i + 1,
-                    TimestampUtc = dateTimeOffset,
-                    Lat = coordinates[0],
-                    Lng = coordinates[1],
-                    AltitudeMetres = 1.0,
-                    Heading = 180,
-                    BatteryVolts = 1
-                };
-                points.Add(point);
-                dateTimeOffset = dateTimeOffset.AddSeconds(1);
+            double heading = 0;
+
+            if (SIM && points.Count > 0)
+            {
+                heading = calculateHeadingDegrees(
+                    points[^1],
+                    coordinates);
             }
-            return points;
+
+            TelemetryDataPoint point = new()
+            {
+                Type = "telemetry",
+                Version = 1,
+                Seq = i + 1,
+                TimestampUtc = timestamp,
+                Lat = coordinates[0],
+                Lng = coordinates[1],
+                AltitudeMetres = 1.0,
+                Heading = heading,
+                BatteryVolts = 1
+            };
+
+            points.Add(point);
+
+            timestamp = timestamp.AddSeconds(1);
         }
 
+        return points;
+    }
+    
+    private double calculateHeadingDegrees(
+        TelemetryDataPoint previous,
+        double[] coordinates)
+    {
+        double previousLat = previous.Lat * Math.PI / 180.0;
+        double previousLon = previous.Lng * Math.PI / 180.0;
+
+        double currentLat = coordinates[0] * Math.PI / 180.0;
+        double currentLon = coordinates[1] * Math.PI / 180.0;
+
+        double deltaLon = currentLon - previousLon;
+
+        double y = Math.Sin(deltaLon) * Math.Cos(currentLat);
+
+        double x =
+            Math.Cos(previousLat) * Math.Sin(currentLat) -
+            Math.Sin(previousLat) * Math.Cos(currentLat) *
+            Math.Cos(deltaLon);
+
+        double bearing = Math.Atan2(y, x);
+
+        return (bearing * 180.0 / Math.PI + 360.0) % 360.0;
+    }
 
         private double[] calculateCoordinates(int i, int numPoints)
         {
@@ -131,13 +173,13 @@ public sealed class MessagePublisher(
 
             return [latOutDeg, lonOutDeg];
         }
-
+        
         private void transmitData(List<SystemTelemetryDataPoint> points)
         {
             // We'll send data at regular intervals here
             foreach (SystemTelemetryDataPoint point in points)
             {
-                Console.WriteLine(point.ToString());
+                Console.WriteLine(point.Heading.ToString());
             }
         }
 }

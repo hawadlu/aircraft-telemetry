@@ -2,24 +2,14 @@ import {Group, Stack} from "@mantine/core";
 import {Camera} from "./Camera/Camera.tsx";
 import {Panel} from "./Panel/Panel.tsx";
 import {Map} from "./Map/Map.tsx";
-import type {Telemetry} from "./shared/types.ts";
+import type {AircraftPosition, Telemetry} from "./shared/types.ts";
 
-// Eventually Layout will receive a telemetry object and distribute it accordingly
-export const Layout = () => {
-	const tsetTelemetryObject: Telemetry = {
-		altitudeMetres: 1,
-		batteryVolts: 2,
-		groundSpeedKmh: 3,
-		heading: 4,
-		lat: 5,
-		lng: 6,
-		receivedTimeUtc: 7,
-		seq: 8,
-		timeStampUtc: 9,
-		type: "telemetry",
-		version: 1
-	}
+type LayoutProps = {
+	position: AircraftPosition | null;
+}
 
+export const Layout = ({ position }: LayoutProps) => {
+	console.log(position?.heading)
 	return (
 		<Stack>
 			<Group
@@ -28,10 +18,10 @@ export const Layout = () => {
 				align="stretch"
 				wrap="nowrap"
 				style={{ flexDirection: "row" }}>
-				<Map position={null} />
+				<Map position={position} />
 				<Camera />
 			</Group>
-			<Panel telemetry={tsetTelemetryObject} />
+			<Panel telemetry={{lat: position?.lng, lng: position?.lng, heading: position?.heading}} />
 		</Stack>
 	)
 }

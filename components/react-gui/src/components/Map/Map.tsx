@@ -5,6 +5,7 @@ import { Protocol } from "pmtiles";
 import "maplibre-gl/dist/maplibre-gl.css";
 import type {AircraftPosition} from "../shared/types.ts";
 import {MAX_TRAIL_POINTS} from "../shared/constants.ts";
+import markerUrl from "../../assets/marker.svg";
 
 const protocol = new Protocol();
 maplibregl.addProtocol("pmtiles", protocol.tile);
@@ -37,12 +38,16 @@ export function Map({ position }: { position: AircraftPosition | null }) {
 		const coordinates: [number, number] = [aircraft.lng, aircraft.lat];
 		if (!markerRef.current) {
 			const icon = document.createElement("img");
-			icon.src = "./marker.svg";
+			icon.src = markerUrl;
 			icon.alt = "Aircraft position";
 			icon.style.width = "32px";
 			icon.style.height = "32px";
-			markerRef.current = new maplibregl.Marker({ element: icon, rotationAlignment: "map" })
-				.setLngLat(coordinates).addTo(map);
+			markerRef.current = new maplibregl.Marker({
+				element: icon,
+				rotationAlignment: "map"
+			})
+				.setLngLat(coordinates)
+				.addTo(map);
 		} else {
 			markerRef.current.setLngLat(coordinates);
 		}
@@ -174,6 +179,7 @@ export function Map({ position }: { position: AircraftPosition | null }) {
 			}
 		}
 
+		console.log(position)
 		if (mapRef.current) updateAircraft(mapRef.current, position);
 		updateTrail();
 	}, [position]);

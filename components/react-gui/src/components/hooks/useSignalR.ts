@@ -1,7 +1,7 @@
 import {useEffect, useReducer} from "react";
 import * as signalR from '@microsoft/signalr';
 import {HubConnection} from "@microsoft/signalr";
-import {Action, Status} from "../shared/types.ts";
+import {Action, type AircraftPosition, Status} from "../shared/types.ts";
 import {initialState, stateReducer} from "./reducer.ts";
 
 export function useSignalR() {
@@ -20,7 +20,7 @@ export function useSignalR() {
             const maxRetries = 5;
             // Calculate exponential delay (2s, 4s, 8s, 16s...) up to a max of 30 seconds
             const delay = 5000;
-            console.log("Connected failed. Retrying")
+            console.log("Connection failed. Retrying")
 
             try {
                 console.log("Entry try block")
@@ -46,7 +46,29 @@ export function useSignalR() {
                 ? JSON.stringify(data, null, 2)
                 : data;
 
-            dispatch({type: Action.ADD_MESSAGE, message: formattedJson})
+            dispatch({
+                type: Action.ADD_MESSAGE,
+                message: formattedJson
+            });
+
+            try {
+                // The outer SignalR message contains the JSON telemetry string.
+                const telemetry = JSON.parse(data.text);
+
+                const position: AircraftPosition = {
+                    lat: Number(telemetry.Lat),
+                    lng: Number(telemetry.Lng),
+                    heading: Number(telemetry.Heading)
+                };
+
+                dispatch({
+                    type: Action.SET_POSITION,
+                    position
+                });
+
+            } catch (error) {
+                console.error("Failed to parse telemetry position:", error);
+            }
         });
 
         // Reconnect behaviour
